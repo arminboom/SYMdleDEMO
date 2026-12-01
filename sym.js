@@ -47,22 +47,13 @@ function symshow () {
 }
 
 function updshow () {
-  document.getElementById("info").innerHTML = "(Two updates in one?)<br>" +
-  "Added cutscenes! (currently 5 available) for the following:<br>" +
-  "3D STROBOGRAMMATIC - 64.3M, FALLEN LOTUS - 12.55M, UNIFORMITY - 12.5M, ABYSSA'S BLESSING - 10M, SYMDLE ROLL TOKEN - 6.875M<br>"+
-  "<br>Added variants! (currently only extremely rare ones exist)<br>"+
-  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant), ??? - 555M (FALLEN LOTUS variant)<br>"+
-  "<br>Added the following badges<br>"+
-  "SYMGOD - 1B (The goat is back), UNIFIED BRACKET TRIAD - 32.15, MHTML COMMENT - 10M<br>"+
-  "<br>Added some notes, mainly for missing cutscenes<br>"+
-  "Adjusted SYMdle roll token's rarity (166,667 -> 137,500) & some other badges<br>"+
-  "Made a custom scrollbar<br>"+
-  "<br>THINGS TO NOTE<br>"+
-  "Some badges still work in unexpected ways, I'll try to fix them next update<br>"+
-  "I acknowledge myself that there are still barely any common badges, I'll take care of it soon<br>"+
-  "If by some MIRACLE you get two cutscenes in the same roll, it won't display the second one because it's unintended (it will make more sense later)<br>"+
-  "The variants have the same cutscene as the normal version<br>"+
-  "<a href=>Close</a>"
+  document.getElementById("info").innerHTML = "Added cutscenes for the following:<br>" +
+  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant)<br>" +
+  "These also have special effects and even after the cutscene!<br>" +
+  "<br>Adjusted cutscenes so the score of the previous badge gets correctly awarded (25 points may be chipped off, I'll try to work on fix)"+
+  "<br>Fixed fake ABYSMAL tiers"+
+  "<br>Added an indicator of what is in your roll (currently only cosmetic and just there for style points, may be weird at times)"+
+  "<a href=><br>Close</a>"
 }
 
 function enshow () {
@@ -142,10 +133,15 @@ function timedadder(x, y) {
             let index = 0;
             let interval = setInterval(function () {
                 if (index < dialog.length) {
-                    document.getElementById("decoysym").innerHTML += dialog.charAt(index);
+                    document.getElementById("typesym").innerHTML += dialog.charAt(index);
                     index++;
+                } else {
+                  setTimeout(function() {
+                    document.getElementById("typesym").innerHTML = " "
+                    clearInterval(interval);
+                  }, dialog.length+1000);
                 }
-            }, 50);
+            }, 80);
         }
     
     // Math category
@@ -156,6 +152,7 @@ function timedadder(x, y) {
     return false;
     }
     let AllMaths = roll.every(Maths)
+    let SomeMaths = roll.some(Maths)
 
     if (((AllMaths == true) && remove[0] !== remove[1]) && ((AllMaths == true) &&remove[0] !== remove[2]) && ((AllMaths == true) &&remove[0] !== remove[3]) 
       && ((AllMaths == true) && remove[1] !== remove[2]) && ((AllMaths == true) &&remove[1] !== remove[3]) && ((AllMaths == true) &&remove[1] !== remove[4])
@@ -173,9 +170,7 @@ function timedadder(x, y) {
       addscore.push(156250)
       await adder(addbadge('hightier', "All mathematical", "Mathematical within", "All symbols in your roll resembles a mathematical symbol", "+156,250 SYM"))
     }
-    else if (remove.includes("¬") || remove.includes("+") || remove.includes("%") || remove.includes("*") ||
-        remove.includes(":") || remove.includes("^") || remove.includes("~") || remove.includes("=") ||
-        remove.includes(">") || remove.includes("<")
+    else if (SomeMaths == true
     ) {
       givepoints(50)
       addscore.push(50)
@@ -255,7 +250,6 @@ function timedadder(x, y) {
     let AllThreeDStrobogammatics = roll.every(ThreeDStrobogammatics)
     if (AllThreeDStrobogammatics == true
     ) {
-      await timedadder(delay = 5000, 0)
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
@@ -355,7 +349,6 @@ function timedadder(x, y) {
     if ((remove[0] == remove[1]) && (remove[1] == remove[2]) && (remove[2] == remove[3]) && (remove[3] == remove[4])   
     ) {
       let exoformity = Math.floor(Math.random() * 50) + 1;
-      await timedadder(delay = 5000, 0)
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
@@ -376,18 +369,43 @@ function timedadder(x, y) {
           sheet.insertRule('#UNIFORMITY_PNG {filter: drop-shadow(0px 0px 8px var(--lightsym))}')
         }
       }
-      await timedadder(delay = 10000, 2500)
+      await timedadder(delay = 10000, 1500)
+      if (exoformity == 1) {
+        await timedadder(document.getElementById("UNIFORMITY_PNG").style.zoom = '175%', 0)
+        let exo_dialog = ["And as every symbol unites to create a perfect formation with the stars aligning", "The definition of an utopia has been achieved in this world of randomized symbols..."]
+        let exozoom = document.getElementById("cutscenewrapper")
+        document.getElementById("EXOFORMITY_AUDIO").play()
+        await timedadder(exozoom.style.animation = 'exo 1.5s both', 1500)
+        await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'exoflicker 1s infinite both', 0)
+        sheet.insertRule('#typesym {visibility: visible; animation: appear 1.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 8px white; color: white; font-size: 30px}')
+        setTimeout(function() {
+          typeWriter(exo_dialog[0]);
+        }, 0);
+        setTimeout(function() {
+          typeWriter(exo_dialog[1]);
+        }, 9000);
+        for (let index = 0; index < 50; index++) {
+          let decoygen = Math.floor((Math.random() * decoy.length)); 
+          await timedadder(decoyroll.push(decoy[decoygen]), 320)   
+          document.getElementById("decoysym").innerText = decoy[decoygen]
+          if (index == 49) {
+            sheet.insertRule('#decoysym {display: none}')
+          }
+        }
+      }
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
-      await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disappear,rollbg 1.5s both', 0)
+      await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
       setTimeout(() => {
-        document.getElementById("FinalistTier").play()
-        document.getElementById("FinalistTier").currentTime = 0
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
       if (exoformity == 1) {
+      setInterval(() => {
+        let decoygen = Math.floor((Math.random() * decoy.length)); 
+        document.getElementById("rand").innerText = Array(5).fill(decoy[decoygen]).filter(char => char !== nod).join('')
+      }, 500);
       givepoints(625000000)
       addscore.push(625000000)
-      await adder(addbadge('hightier', "EXOFORMITY", "UNIFORMITY - Four of a kind - Three of a kind - Two of a kind", '"And alas, everything is in their place"', "+625,000,000 SYM", "1/50 when getting UNIFORMITY | Cutscene not yet implemented, sorry!"))
+      await adder(addbadge('hightier', "EXOFORMITY", "UNIFORMITY - Four of a kind - Three of a kind - Two of a kind", '"And alas, everything is in their place"', "+625,000,000 SYM", "1/50 when getting UNIFORMITY"))
       }
       else {
       givepoints(12500000)
@@ -984,9 +1002,77 @@ function timedadder(x, y) {
     ) {
       let dissimilarity = Math.floor(Math.random() * 32500000) + 1;
       if (dissimilarity == 1) {
+        await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
+      sheet.insertRule('#cutscenewrapper {visibility: visible}')
+      await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
+      setTimeout(() => {
+        document.getElementById("UNIFORMITY_AUDIO").play()
+        makeCutsceneAssets('./CutsceneAssets/UNIFORMITY.png', 'UNIFORMITY_PNG', 'pnggroup')
+        sheet.insertRule('#UNIFORMITY_PNG {visibility: visible; animation: appear 1.5s both;}')
+        sheet.insertRule('#decoysym {visibility: visible; animation: appear 1.5s both;}')
+      }, 3000);
+      for (let index = 0; index < displayremove.length+1; index++) {
+        let decoygen = Math.floor((Math.random() * decoy.length)); 
+        sheet.insertRule('#UNIFORMITY_PNG {animation: rollbg 1.5s both 5;}')
+        sheet.insertRule('#decoysym {animation: rollbg 1.5s both 5 3s;}')
+        await timedadder(decoyroll.push(decoy[decoygen]), 1500)
+        document.getElementById("decoysym").innerText = decoy[decoygen]
+        if (index == 5) {
+          document.getElementById("decoysym").innerText = remove[0]
+          sheet.insertRule('#UNIFORMITY_PNG {filter: drop-shadow(0px 0px 8px var(--lightsym))}')
+        }
+      }
+      await timedadder(delay = 10000, 1500)
+        await timedadder(document.getElementById("UNIFORMITY_PNG").style.zoom = '175%', 0)
+        let dis_dialog = ["Is this the point where it all ends?", "You can only do so much until things cease to exist", "This time however, you will not be left empty handed..."]
+        let diszoom = document.getElementById("cutscenewrapper")
+        await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disstar 0.5s both', 0)
+        document.getElementById("DISSIMILARITY_AUDIO").play()
+        sheet.insertRule('#decoysym {display: none}')
+        await timedadder(diszoom.style.animation = 'dis 0.5s both', 1500)
+        sheet.insertRule('#typesym {visibility: visible; animation: appear,distext 1.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 8px white; color: white; font-size: 30px}')
+        setTimeout(function() {
+          typeWriter(dis_dialog[0]);
+        }, 0);
+        setTimeout(function() {
+          makeCutsceneAssets('./CutsceneAssets/DISSIMILARITY.png', 'DISSIMILARITY_PNG', 'pnggroup')
+          sheet.insertRule('#DISSIMILARITY_PNG {visibility: hidden; filter: drop-shadow(0px 0px 8px var(--lightsym)) invert(85%) !important}')
+        }, 7500);
+        setTimeout(function() {
+          document.getElementById("DISSIMILARITY_PNG").style.visibility = 'visible'
+        }, 11250);
+        setTimeout(function() {
+          typeWriter(dis_dialog[1]);
+        }, 12000);
+        setTimeout(function() {
+          typeWriter(dis_dialog[2]);
+        }, 20000);
+        await timedadder(null, 24500)
+        await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
+        await timedadder(document.getElementById("DISSIMILARITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
+      }
+      setTimeout(() => {
+        sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
+      }, 2000);
+      if (dissimilarity == 1) {
+        let sym1 = "x"
+        let sym2 = "x"
+        let sym3 = "x"
+        let sym4 = "x"
+        let sym5 = "x" 
+      setInterval(() => { 
+        do {
+          sym1 = decoy[Math.floor((Math.random() * decoy.length))]
+          sym2 = decoy[Math.floor((Math.random() * decoy.length))]
+          sym3 = decoy[Math.floor((Math.random() * decoy.length))]
+          sym4 = decoy[Math.floor((Math.random() * decoy.length))]
+          sym5 = decoy[Math.floor((Math.random() * decoy.length))]
+        } while (sym1 === sym2 || sym1 === sym3 || sym1 === sym4 || sym1 === sym5 || sym2 === sym3 || sym2 === sym4 || sym2 === sym5 || sym3 === sym4 || sym3 === sym5 || sym4 === sym5); 
+        document.getElementById("rand").innerText = sym1 + sym2 + sym3 + sym4 + sym5
+      }, 500);
       givepoints(1625000000)
       addscore.push(1625000000)
-      await adder(addbadge('hightier', "ETERNATE DISSIMILARITY", "Non-identical", '"You could say that the stars aligned for you, but at what cost?"', "+1,625,000,000 SYM", "1/32,500,000 when getting no matches | Cutscene not yet implemented, sorry!"))
+      await adder(addbadge('hightier', "ETERNATE DISSIMILARITY", "Non-identical", '"You could say that the stars aligned for you, but at what cost?"', "+1,625,000,000 SYM", "1/32,500,000 when getting Non-identical"))
       }
       else {
       givepoints(50)
@@ -1098,7 +1184,6 @@ function timedadder(x, y) {
     if ((remove[0] == '_') && (remove[2] == '|') && (remove[3] == '/') && (remove[4] == '_')
     ) {
       let finalotus = Math.floor(Math.random() * 177) + 1;
-      await timedadder(delay = 5000, 0)
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
@@ -1126,7 +1211,7 @@ function timedadder(x, y) {
       if (finalotus == 1 || finalotus == 2 || finalotus == 3 || finalotus == 4) {
       givepoints(555555000)
       addscore.push(555555000)
-      await adder(addbadge('hightier', "FINALOTUS", null, "_＼|/_ Peace forever... _＼|/_", "+555,555,000 SYM", "1/44.25 when getting FALLEN LOTUS | Cutscene not yet inplemented, sorry!"))
+      await adder(addbadge('hightier', "FINALOTUS", null, '"Let harmony be your core virtue"', "+555,555,000 SYM", "1/44.25 when getting FALLEN LOTUS | Cutscene not yet inplemented, sorry!"))
       }
       else {
       givepoints(12555000)
@@ -1439,7 +1524,6 @@ function timedadder(x, y) {
     let symdlerolltoken = Math.floor(Math.random() * 137500) + 1;
     if (symdlerolltoken == 1
     ) {
-      await timedadder(delay = 5000, 0)
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
@@ -1474,21 +1558,20 @@ function timedadder(x, y) {
       await adder(addbadge('hightier', "SYMGOD", "THE ONE AND ONLY", "The creator of all symbols right before your eyes", "+1,000,000,000 SYM", "1/20,000,000 from a roll | Cutscene not yet inplemented, sorry!"))
     }
     
-    var finalcheck = +document.getElementById("gain").innerText;
     setTimeout(() => {
       sheet.insertRule('#button2 {display: block; animation-name: appear; animation-duration: 0.5s;}');
       sheet.insertRule('#rarity {visibility: visible; animation-name: appear; animation-duration: 0.5s;}');
       stopped = true
+      var finalcheck = +document.getElementById("gain").innerText;
       if (finalcheck <= 100) {
         document.getElementById("NoTier").play()
         document.getElementById("body").style.animation = "null"
         document.getElementById("body").style.animation = "abysmal 5s cubic-bezier(0, 2, 1, 0.8)"
       }
-    }, delay);
+    }, delay+1);
     let mrs_a = Math.floor(Math.random() * 10000) + 1;
       if (finalcheck <= 100 && mrs_a == 1) {
       let abyssa_dialog = ['"I will be your saviour, let me guide you to destiny..."']
-      await timedadder(delay = 5000, 0)
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
@@ -1523,6 +1606,9 @@ function timedadder(x, y) {
       h2.textContent = maintext
       const h3 = document.createElement('h3')
       h3.textContent = extrabadges
+      const p = document.createElement('p')
+      p.setAttribute('class', "condition")
+      p.textContent = displayremove
       const h5 = document.createElement('h5')
       h5.textContent = subtext
       const h6 = document.createElement('h6')
@@ -1534,6 +1620,7 @@ function timedadder(x, y) {
         document.getElementById("badgesection").prepend(div)
         document.getElementById("badgesection").prepend(h2)
         document.getElementById("badgesection").prepend(h3)
+        document.getElementById("badgesection").prepend(p)
         document.getElementById("badgesection").prepend(h5)
         document.getElementById("badgesection").prepend(h6)
         document.getElementById("badgesection").prepend(h4)
@@ -1542,6 +1629,7 @@ function timedadder(x, y) {
     setTimeout(() => {
       wrap(h2, div)
       wrap(h3, div)
+      wrap(p, div)
       wrap(h5, div)
       wrap(h6, div)
       wrap(h4, div)
@@ -1561,74 +1649,76 @@ function timedadder(x, y) {
           await timedadder(sum += num, 0)
       }
       addscore.forEach(addscorefunc)
-      console.log(addscore.sort(function(a, b){return b - a}))
+      setTimeout(() => {
+        console.log(addscore.sort(function(a, b){return b - a}))
+      }, delay);
       if (num >= 10000000) {
         setTimeout(() => {
           document.getElementById("FinalistTier").play()
           document.getElementById("FinalistTier").currentTime = 0
-        }, delay*2);
+        }, 1000);
         cutscene(1000, "rarest")
         }
       else if (num >= 3000000) {
         setTimeout(() => {
           document.getElementById("HyperialTier").play()
           document.getElementById("HyperialTier").currentTime = 0
-        }, delay*2);
+        }, 1000);
         cutscene(1000, "rarest")
         }
       else if (num >= 500000) {
         setTimeout(() => {
           document.getElementById("AscendedTier").play()
           document.getElementById("AscendedTier").currentTime = 0
-        }, delay*2);
+        }, 750);
         cutscene(750, "rarer")
         }
       else if (num >= 100000) {
         setTimeout(() => {
           document.getElementById("ExaltedTier").play()
           document.getElementById("ExaltedTier").currentTime = 0
-        }, delay*2);
+        }, 750);
         cutscene(750, "rarer")
         }
       else if (num >= 50000) {
         setTimeout(() => {
           document.getElementById("FabledTier").play()
           document.getElementById("FabledTier").currentTime = 0
-        }, delay*2);
+        }, 750);
         cutscene(750, "rarer")
         }
       else if (num >= 17500) {
         setTimeout(() => {
           document.getElementById("ExoticTier").play()
           document.getElementById("ExoticTier").currentTime = 0
-        }, delay*2);
+        }, 500);
         cutscene(500, "rare")
         }
       else if (num >= 7500) {
         setTimeout(() => {
           document.getElementById("NobleTier").play()
           document.getElementById("NobleTier").currentTime = 0
-        }, delay*2);
+        }, 500);
         cutscene(500, "rare")
         }
       else if (num >= 2500) {
         setTimeout(() => {
           document.getElementById("UniqueTier").play()
           document.getElementById("UniqueTier").currentTime = 0
-        }, delay*2);
+        }, 500);
         cutscene(500, "rare")
         }
       else if (num >= 1000) {
         setTimeout(() => {
           document.getElementById("UnusualTier").play()
           document.getElementById("UnusualTier").currentTime = 0
-        }, delay);
+        }, 500);
         }
       else if (num >= 300) {
         setTimeout(() => {
           document.getElementById("UsualTier").play()
           document.getElementById("UsualTier").currentTime = 0
-        }, delay);
+        }, 500);
         }
       return setTimeout(() => {
         for (let index = 0; index < delay/10; index++) {

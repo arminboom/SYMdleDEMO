@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
 @keyframes move {
     100% {background-position: 50%;}
 }
@@ -27,6 +28,32 @@
 @keyframes rollbg {
     0% {zoom: 100%;}
     100% {zoom: 175%;}
+}
+
+@keyframes exo {
+    0% {filter: invert(0%);}
+    100% {filter: invert(100%);}
+}
+
+@keyframes dis {
+    0% {background-color: var(--darkersym);}
+    100% {background-color: black;}
+}
+
+@keyframes distext {
+    0% {color: var(--lightsym); text-shadow: 0px 0px 8px var(--lightsym);}
+    100% {color: var(--darkersym); text-shadow: 0px 0px 16px var(--darkersym);}
+}
+
+@keyframes disstar {
+    0% {filter: invert(0%);}
+    100% {filter: invert(85%);}
+}
+
+@keyframes exoflicker {
+    0% {filter: drop-shadow(0px 0px 8px white)}
+    50% {filter: drop-shadow(0px 0px 16px white)}
+    100% {filter: drop-shadow(0px 0px 8px white)}
 }
 
 @keyframes smaller {
@@ -76,7 +103,7 @@
 
 @keyframes size {
     0% {font-size: var(--large); letter-spacing: 0px; opacity: 0;}
-    100% {font-size: calc( var(--max) * 2 ); letter-spacing: 20px; opacity: 1;}
+    100% {font-size: calc( var(--max) * 2 ); letter-spacing: var(--rand-spacing); opacity: 1;}
 }
 
 @keyframes rotated {
@@ -92,6 +119,7 @@
     --large: 36px;
     --med: 24px;
     --small: 12px;
+    --rand-spacing: 20px;
 }
 
 body {
@@ -259,6 +287,10 @@ h2, h5 {
     margin-bottom: 50px;
     animation-name: appear, badge;
     animation-duration: 0.5s, 0.25s;
+    h2, h3, h4, h5, h6 {
+        position: relative;
+        z-index: 2;
+    }
 }
 
 .hightier {
@@ -272,6 +304,10 @@ h2, h5 {
     margin-bottom: 50px;
     animation-name: appear, badge;
     animation-duration: 0.5s, 0.25s;
+    h2, h3, h4, h5, h6 {
+        position: relative;
+        z-index: 2;
+    }
     text-shadow: 1px 0px 3px var(--lightsym), 0px 0px 3px var(--lightsym), 0px 0px 3px var(--lightsym);
     box-shadow: 0px 5px 25px var(--lightsym);
 }
@@ -308,13 +344,37 @@ h2, h5 {
     justify-content: center;
 }
 
-#decoysym {
+#decoysym, #typesym {
     visibility: hidden;
     color: var(--darkersym);
     z-index: 2;
     font-size: var(--max);
     padding-top: 30px;
     text-align: center;
+}
+
+.condition {
+    position: absolute;
+    display: flex;
+    justify-self: end;
+    align-self: anchor-center;
+    opacity: 0.5;
+    margin-top: 25px;
+    font-size: calc( var(--max) * 1.6 );
+    letter-spacing: var(--rand-spacing);
+    z-index: 0
+}
+
+.condition::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background-image: linear-gradient(to right, rgba(46 46 46 / 0.9),rgb(46 46 46 / 0.2));
+    background-size: cover;
+    z-index: 1;
 }
 
 ::-webkit-scrollbar {
@@ -352,6 +412,10 @@ h2, h5 {
     .lowtier, .hightier {
         width: 60%;
     }
+    .condition {
+        font-size: calc( var(--max) * 1.5 );
+        margin-top: 50px;
+    }
 } 
 
 @media screen and (width <= 440px) {
@@ -369,6 +433,13 @@ h2, h5 {
     }
     #MRS_A_PNG {
         width: 75%;
+    }
+    #typesym {
+        font-size: calc( var(--small) * 1.25 ) !important;
+    }
+    .condition {
+        font-size: calc( var(--max) * 1.5 );
+        margin-top: 50px;
     }
 } 
 

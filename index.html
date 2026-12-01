@@ -12,21 +12,22 @@
 <body id="body">
     <div id="cutscenewrapper">
         <p id="decoysym"></p>
+        <p id="typesym"></p>
     </div>
     <header id="nav">
         <div class="d-flex">
-            <section id="htpshow" onclick="htpshow()" class="m-auto py-1 showcontent">Guide</section>
-            <section id="symshow" onclick="symshow()" class="m-auto py-1 showcontent">Symbols</section>
-            <section id="enshowshow" onclick="updshow()" class="m-auto py-1 showcontent"><h6>Spoilers ahead!</h6>Updates</section>
-            <section id="enshowshow" onclick="enshow()" class="m-auto py-1 showcontent">Notes</section>
-            <section id="cshow" onclick="cshow()" class="m-auto py-1 showcontent">Credits</section>
+            <section id="htpshow" onclick="htpshow()" class="m-auto py-3 showcontent">Guide</section>
+            <section id="symshow" onclick="symshow()" class="m-auto py-3 showcontent">Symbols</section>
+            <section id="enshowshow" onclick="updshow()" class="m-auto py-3 showcontent">Updates</section>
+            <section id="enshowshow" onclick="enshow()" class="m-auto py-3 showcontent">Notes</section>
+            <section id="cshow" onclick="cshow()" class="m-auto py-3 showcontent">Credits</section>
         </div>
     </header>
 
     <main>
         <div id="roll">
             <div class="disappear">
-                SYMdle - ALPHA/DEMO RELEASE - v1.07
+                SYMdle - ALPHA/DEMO RELEASE - v1.08
                 <p>Roll for Unicode symbols!</p>
                 <p id="info">Interact with the topbar for additional information.<br>It will appear here!<br><span id="disclaimer">Make sure to have JavaScript enabled in order to play!<br>Epilepsy warning for certain aspects of the game!</span></p>
                 <button onclick="displaymessage()" id="rollbutton">ROLL</button>
@@ -68,5 +69,7 @@
     <audio src="./CutsceneAssets/FALLEN_LOTUS_AUDIO.mp3" id="FALLEN_LOTUS_AUDIO"></audio>
     <audio src="./CutsceneAssets/FALLEN_LOTUS_AUDIO_END.mp3" id="FALLEN_LOTUS_AUDIO_END"></audio>
     <audio src="./CutsceneAssets/3D_AUDIO.mp3" id="3D_AUDIO"></audio>
+    <audio src="./CutsceneAssets/EXOFORMITY_AUDIO.mp3" id="EXOFORMITY_AUDIO"></audio>
+    <audio src="./CutsceneAssets/DISSIMILARITY_AUDIO.mp3" id="DISSIMILARITY_AUDIO"></audio>
 </body>
 </html>
