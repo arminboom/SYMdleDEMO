@@ -3,7 +3,7 @@ document.head.appendChild(style);
 let sheet = style.sheet;
 
 let delay = 500
-let stopped = false
+var stopped = false
 
 var syms = ['!', '"', '#', '$', '%', '&', '(', ')', '*', '+', '·', '.', '/', ':', ';', '<', '=', '>', '?', '@',
             '[', ']', '^', '_', '`', '{', '|', '}', '~', '¡', '¢', '£', '¤', '¥', '¦', '§', '¨', '©', '«', '¬',
@@ -48,10 +48,11 @@ function symshow () {
 
 function updshow () {
   document.getElementById("info").innerHTML = "Added cutscenes for the following:<br>" +
-  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant)<br>" +
+  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant), ??? - 555M (FALLEN LOTUS variant)<br>"+
   "These also have special effects and even after the cutscene!<br>" +
-  "<br>Adjusted cutscenes so the score of the previous badge gets correctly awarded (25 points may be chipped off, I'll try to work on fix)"+
-  "<br>Fixed fake ABYSMAL tiers"+
+  "<br>Adjusted cutscenes so the score of the previous badge gets correctly awarded (25 points may be chipped off, I'll try to work on a fix, no idea to why it's happening)"+
+  "<br>NOTE: I'm aware that after a cutscene, some scores get incorrectly added, and then adjusted. Don't know why that's the case, I'll try to work on a fix<br>"+
+  "<br>Fixed fake ABYSMAL tiers" +
   "<br>Added an indicator of what is in your roll (currently only cosmetic and just there for style points, may be weird at times)"+
   "<a href=><br>Close</a>"
 }
@@ -278,7 +279,7 @@ function timedadder(x, y) {
         decoyroll.pop('·')
         document.getElementById("decoysym").innerText = decoyroll
       }
-      await timedadder(delay = 10000, 1500)
+      await timedadder(null, 1500)
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
       await timedadder(document.getElementById("S3D_PNG").style.animation = 'disappear,rollbg 1.5s both', 0)
       setTimeout(() => {
@@ -289,9 +290,6 @@ function timedadder(x, y) {
       givepoints(64300000)
       addscore.push(64300000)
       await adder(addbadge('hightier', "3D STROBOGRAMMATIC", null, "For each symbol in your roll, if it were set to be in a 3D plane within a finite rotation, a side would remain unchanged", "+64,300,000 SYM"))
-      setTimeout(() => {
-        document.getElementById("FinalistTier").volume = 0
-      }, 15000)
     }
 
     function TwoDStrobogammatics(value) {
@@ -369,7 +367,7 @@ function timedadder(x, y) {
           sheet.insertRule('#UNIFORMITY_PNG {filter: drop-shadow(0px 0px 8px var(--lightsym))}')
         }
       }
-      await timedadder(delay = 10000, 1500)
+      await timedadder(null, 1500)
       if (exoformity == 1) {
         await timedadder(document.getElementById("UNIFORMITY_PNG").style.zoom = '175%', 0)
         let exo_dialog = ["And as every symbol unites to create a perfect formation with the stars aligning", "The definition of an utopia has been achieved in this world of randomized symbols..."]
@@ -1050,10 +1048,10 @@ function timedadder(x, y) {
         await timedadder(null, 24500)
         await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
         await timedadder(document.getElementById("DISSIMILARITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
-      }
-      setTimeout(() => {
+        setTimeout(() => {
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
-      }, 2000);
+        }, 2000);
+      }
       if (dissimilarity == 1) {
         let sym1 = "x"
         let sym2 = "x"
@@ -1201,26 +1199,41 @@ function timedadder(x, y) {
           sheet.insertRule('#FALLEN_LOTUS_PNG {visibility: visible; animation: appear,rollbg 1.5s both; opacity: 0.5}')
         }
       }
-      await timedadder(delay = 10000, 2500)
+      await timedadder(null, 2500)
+      if (finalotus == 1 || finalotus == 2 || finalotus == 3 || finalotus == 4) {
+        sheet.insertRule('#decoysym {display: none}')
+        makeCutsceneAssets('./CutsceneAssets/FINALOTUS.png', 'FINALOTUS_PNG', 'pnggroup')
+        let finalloutus_dialog = ['"Where mortals with a flaming angst meet the serenity of a peacefelt blooming"', '"May they take their healing forecome to be a newfound, enlightened being..."']
+        let finalloutus = document.getElementById("cutscenewrapper")
+        document.getElementById("FINALOTUS_AUDIO").play()
+        await timedadder(finalloutus.style.animation = 'finalotus 0.2s 3 both', 1000)
+        await timedadder(document.getElementById("FINALOTUS_PNG").style.animation = 'finallotusflicker 15s infinite both', 0)
+        sheet.insertRule('#typesym {visibility: visible; animation: appear 0.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 8px white; color: white; font-size: 30px}')
+        setTimeout(function() {
+          typeWriter(finalloutus_dialog[0]);
+        }, 0);
+        setTimeout(function() {
+          typeWriter(finalloutus_dialog[1]);
+        }, 8500);
+        await timedadder(null, 15000)
+        makeCutsceneAssets('./CutsceneAssets/FINALOTUS_END.png', 'FINALOTUS_END', 'pnggroup')
+        await timedadder(document.getElementById("FINALOTUS_END").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
+      }
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
       setTimeout(() => {
-        document.getElementById("FinalistTier").play()
-        document.getElementById("FinalistTier").currentTime = 0
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
       if (finalotus == 1 || finalotus == 2 || finalotus == 3 || finalotus == 4) {
+      document.getElementById("rand").innerText = "_\u{005C}|/_"
       givepoints(555555000)
       addscore.push(555555000)
-      await adder(addbadge('hightier', "FINALOTUS", null, '"Let harmony be your core virtue"', "+555,555,000 SYM", "1/44.25 when getting FALLEN LOTUS | Cutscene not yet inplemented, sorry!"))
+      await adder(addbadge('hightier', "FINALOTUS", null, '"Let it be your core virtue"', "+555,555,000 SYM", "1/44.25 when getting FALLEN LOTUS"))
       }
       else {
       givepoints(12555000)
       addscore.push(12555000)
       await adder(addbadge('hightier', "FALLEN LOTUS", null, "Your roll is '_☐|/_'", "+12,555,000 SYM", "While your roll is treasured indeed, something deeper might ensue the next time you'll encounter this..."))
       }
-      setTimeout(() => {
-        document.getElementById("FinalistTier").volume = 0
-      }, 15000)
     }
 
     //Vertical emoticons 
@@ -1533,21 +1546,15 @@ function timedadder(x, y) {
         sheet.insertRule('#SRT_PNG {visibility: visible; animation: appear 1.5s both; top: 10%;}')
         sheet.insertRule('.customtext {visibility: visible; animation: appear 1.5s both;}')
       }, 3000);
-      await timedadder(null, 5000)
-      await timedadder(delay = 10000, 2500)
+      await timedadder(null, 7500)
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
       await timedadder(document.getElementById("SRT_PNG").style.animation = 'disappear 1.5s both', 0)
       setTimeout(() => {
-        document.getElementById("HyperialTier").play()
-        document.getElementById("HyperialTier").currentTime = 0
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
       givepoints(6875000)
       addscore.push(6875000)
       await adder(addbadge('hightier', "SYMDLE ROLL TOKEN", null, "You rolled the chance to get a Pirate Shop Token", "+6,875,000 SYM", "...too bad it was in SYMdle"))
-      setTimeout(() => {
-        document.getElementById("HyperialTier").volume = 0
-      }, 15000)
     }
 
     let SYMGOD = Math.floor(Math.random() * 20000000) + 1;
@@ -1559,18 +1566,23 @@ function timedadder(x, y) {
     }
     
     setTimeout(() => {
+      var finalcheck = +document.getElementById("gain").innerText;
+      console.log(finalcheck)
       sheet.insertRule('#button2 {display: block; animation-name: appear; animation-duration: 0.5s;}');
       sheet.insertRule('#rarity {visibility: visible; animation-name: appear; animation-duration: 0.5s;}');
       stopped = true
-      var finalcheck = +document.getElementById("gain").innerText;
-      if (finalcheck <= 100) {
+      if (finalcheck <= 100 && stopped == true) {
         document.getElementById("NoTier").play()
         document.getElementById("body").style.animation = "null"
         document.getElementById("body").style.animation = "abysmal 5s cubic-bezier(0, 2, 1, 0.8)"
+        let mrs_a = Math.floor(Math.random() * 10000) + 1;
+        if (finalcheck <= 100 && mrs_a == 1) {
+          abyssa()
+        }
       }
-    }, delay+1);
-    let mrs_a = Math.floor(Math.random() * 10000) + 1;
-      if (finalcheck <= 100 && mrs_a == 1) {
+    }, delay);
+
+    async function abyssa() {
       let abyssa_dialog = ['"I will be your saviour, let me guide you to destiny..."']
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
@@ -1580,23 +1592,18 @@ function timedadder(x, y) {
         typeWriter(abyssa_dialog[0])
         makeCutsceneAssets('./CutsceneAssets/MRS_A.png', 'MRS_A_PNG', 'pnggroup')
         sheet.insertRule('#MRS_A_PNG {visibility: visible; animation: appear 1.5s both; filter: drop-shadow(0px 0px 8px var(--lightsym))}')
-        sheet.insertRule('#decoysym {visibility: visible; animation: appear 1.5s both; color: var(--darkersym); font-size: var(medium); text-align: center; text-shadow: 0px 0px 8px var(--lightsym)}')
+        sheet.insertRule('#typesym {visibility: visible; animation: appear 1.5s both; color: var(--darkersym); font-size: var(medium); text-align: center; text-shadow: 0px 0px 8px var(--lightsym)}')
       }, 3000);
       await timedadder(null, 5000)
       await timedadder(delay = 10000, 2500)
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
       await timedadder(document.getElementById("MRS_A_PNG").style.animation = 'disappear 1.5s both', 0)
       setTimeout(() => {
-        document.getElementById("FinalistTier").play()
-        document.getElementById("FinalistTier").currentTime = 0
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
       givepoints(10000000)
       addscore.push(10000000)
       await adder(addbadge('hightier', "ABYSSA'S BLESSING", null, '"And may you rest now..."', "+10,000,000 SYM", "1 in 10,000 from ABYSMAL"))
-      setTimeout(() => {
-        document.getElementById("FinalistTier").volume = 0
-      }, 15000)
       }
 
     function addbadge(classname, maintext, extrabadges, subtext, symindicator, extratext) {
@@ -1656,56 +1663,56 @@ function timedadder(x, y) {
         setTimeout(() => {
           document.getElementById("FinalistTier").play()
           document.getElementById("FinalistTier").currentTime = 0
-        }, 1000);
+        }, 750);
         cutscene(1000, "rarest")
         }
       else if (num >= 3000000) {
         setTimeout(() => {
           document.getElementById("HyperialTier").play()
           document.getElementById("HyperialTier").currentTime = 0
-        }, 1000);
+        }, 1000+delay);
         cutscene(1000, "rarest")
         }
       else if (num >= 500000) {
         setTimeout(() => {
           document.getElementById("AscendedTier").play()
           document.getElementById("AscendedTier").currentTime = 0
-        }, 750);
+        }, 750+delay);
         cutscene(750, "rarer")
         }
       else if (num >= 100000) {
         setTimeout(() => {
           document.getElementById("ExaltedTier").play()
           document.getElementById("ExaltedTier").currentTime = 0
-        }, 750);
+        }, 750+delay);
         cutscene(750, "rarer")
         }
       else if (num >= 50000) {
         setTimeout(() => {
           document.getElementById("FabledTier").play()
           document.getElementById("FabledTier").currentTime = 0
-        }, 750);
+        }, 750+delay);
         cutscene(750, "rarer")
         }
       else if (num >= 17500) {
         setTimeout(() => {
           document.getElementById("ExoticTier").play()
           document.getElementById("ExoticTier").currentTime = 0
-        }, 500);
+        }, 500+delay);
         cutscene(500, "rare")
         }
       else if (num >= 7500) {
         setTimeout(() => {
           document.getElementById("NobleTier").play()
           document.getElementById("NobleTier").currentTime = 0
-        }, 500);
+        }, 500+delay);
         cutscene(500, "rare")
         }
       else if (num >= 2500) {
         setTimeout(() => {
           document.getElementById("UniqueTier").play()
           document.getElementById("UniqueTier").currentTime = 0
-        }, 500);
+        }, 500+delay);
         cutscene(500, "rare")
         }
       else if (num >= 1000) {
