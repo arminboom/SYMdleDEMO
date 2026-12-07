@@ -2,7 +2,7 @@ let style = document.createElement('style');
 document.head.appendChild(style);
 let sheet = style.sheet;
 
-let delay = 500
+let delay = 200
 var stopped = false
 
 var syms = ['!', '"', '#', '$', '%', '&', '(', ')', '*', '+', '·', '.', '/', ':', ';', '<', '=', '>', '?', '@',
@@ -47,13 +47,13 @@ function symshow () {
 }
 
 function updshow () {
-  document.getElementById("info").innerHTML = "Added cutscenes for the following:<br>" +
-  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant), ??? - 555M (FALLEN LOTUS variant)<br>"+
-  "These also have special effects and even after the cutscene!<br>" +
-  "<br>Adjusted cutscenes so the score of the previous badge gets correctly awarded (25 points may be chipped off, I'll try to work on a fix, no idea to why it's happening)"+
-  "<br>NOTE: I'm aware that after a cutscene, some scores get incorrectly added, and then adjusted. Don't know why that's the case, I'll try to work on a fix<br>"+
-  "<br>Fixed fake ABYSMAL tiers" +
-  "<br>Added an indicator of what is in your roll (currently only cosmetic and just there for style points, may be weird at times)"+
+  document.getElementById("info").innerHTML = "1 month anniversary!<br>" +
+  "<br>Reworked cutscenes for the following:<br>" +
+  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant)<br>"+
+  "<br>LAST CHANCE TO GET SYMDLE ROLL TOKEN - LIKELYHOODS HAVE BEEN INCREASED BY 10X ONLY FOR TODAY, THEN LEAVES FOREVER!!!"+
+  "<br>Added something special AND rollspeed is 2.5x faster only for today as well!<br>"+
+  "<br>Something has materialized on the homepage, yet it seems like it has no use yet..." +
+  "<br>The indicator now works! (For very few, it will be extended very soon, the font had to be monospaced as well)"+
   "<a href=><br>Close</a>"
 }
 
@@ -175,7 +175,7 @@ function timedadder(x, y) {
     ) {
       givepoints(50)
       addscore.push(50)
-      await adder(addbadge('lowtier', "Mathematical within", null, "At least one symbol in your roll resembles a mathematical symbol", "+50 SYM"))
+      await adder(addbadge('lowtier', "Mathematical within", null, "At least one symbol in your roll resembles a mathematical symbol", "+50 SYM", null, Maths))
     }
 
     // Currency category
@@ -207,7 +207,7 @@ function timedadder(x, y) {
     ) {
       givepoints(100)
       addscore.push(100)
-      await adder(addbadge('lowtier', "Currency within", null, "At least one symbol in your roll resembles a monetary symbol", "+100 SYM"))
+      await adder(addbadge('lowtier', "Currency within", null, "At least one symbol in your roll resembles a monetary symbol", "+100 SYM", null, Currency))
     }
 
     // Grammatical category
@@ -239,7 +239,7 @@ function timedadder(x, y) {
     ) {
       givepoints(75)
       addscore.push(75)
-      await adder(addbadge('lowtier', "Grammatics within", null, "At least one symbol in your roll resembles a commonly used grammatic symbol", "+75 SYM"))
+      await adder(addbadge('lowtier', "Grammatics within", null, "At least one symbol in your roll resembles a commonly used grammatic symbol", "+75 SYM", null, Grammatics))
     }
     
     function ThreeDStrobogammatics(value) {
@@ -373,8 +373,12 @@ function timedadder(x, y) {
         let exo_dialog = ["And as every symbol unites to create a perfect formation with the stars aligning", "The definition of an utopia has been achieved in this world of randomized symbols..."]
         let exozoom = document.getElementById("cutscenewrapper")
         document.getElementById("EXOFORMITY_AUDIO").play()
-        await timedadder(exozoom.style.animation = 'exo 1.5s both', 1500)
-        await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'exoflicker 1s infinite both', 0)
+        setTimeout(() => {
+          makeCutsceneAssets('./CutsceneAssets/EXOFORMITY.png', 'EXOFORMITY_PNG', 'pnggroup')
+          sheet.insertRule('#decoysym {text-shadow: 0px 0px 8px var(--darkersym)}')
+        }, 350);
+        await timedadder(exozoom.style.animation = 'exo 1.25s both', 1250)
+        await timedadder(document.getElementById("EXOFORMITY_PNG").style.animation = 'exoflicker 1s infinite both', 0)
         sheet.insertRule('#typesym {visibility: visible; animation: appear 1.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 8px white; color: white; font-size: 30px}')
         setTimeout(function() {
           typeWriter(exo_dialog[0]);
@@ -390,9 +394,9 @@ function timedadder(x, y) {
             sheet.insertRule('#decoysym {display: none}')
           }
         }
+        await timedadder(document.getElementById("EXOFORMITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
       }
       await timedadder(document.getElementById("cutscenewrapper").style.animation = 'disappear 1.5s both', 0)
-      await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
       setTimeout(() => {
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
@@ -406,6 +410,7 @@ function timedadder(x, y) {
       await adder(addbadge('hightier', "EXOFORMITY", "UNIFORMITY - Four of a kind - Three of a kind - Two of a kind", '"And alas, everything is in their place"', "+625,000,000 SYM", "1/50 when getting UNIFORMITY"))
       }
       else {
+      await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disappear,rollbg 1.5s both normal,backwards', 0)
       givepoints(12500000)
       addscore.push(12500000)
       await adder(addbadge('hightier', "UNIFORMITY", "Four of a kind - Three of a kind - Two of a kind", "Every symbol in the roll is the same", "+12,500,000 SYM"))
@@ -1024,15 +1029,38 @@ function timedadder(x, y) {
         await timedadder(document.getElementById("UNIFORMITY_PNG").style.zoom = '175%', 0)
         let dis_dialog = ["Is this the point where it all ends?", "You can only do so much until things cease to exist", "This time however, you will not be left empty handed..."]
         let diszoom = document.getElementById("cutscenewrapper")
+        diszoom.style.backgroundImage = 'url(./CutsceneAssets/DIS_BG.png), radial-gradient(var(--lightsym), black)'
+        sheet.insertRule('#cutscenewrapper::before {content: ""; position: absolute; top: 0; right: 0; left: 0; bottom: 0; background-image: radial-gradient(transparent 10%, black); background-size: 10%; animation: dis_rollout 9s cubic-bezier(0.34, 1.56, 0.64, 1) 1 reverse both; z-index: 4; transform: rotate(25deg); width: 100%}')
+        sheet.insertRule('#cutscenewrapper::after {content: ""; position: absolute; top: 0; right: 0; left: 0; bottom: 0; background-image: radial-gradient(transparent, black, black); background-size: cover; z-index: 4; !important;}')
         await timedadder(document.getElementById("UNIFORMITY_PNG").style.animation = 'disstar 0.5s both', 0)
+        const DIS1 = setInterval(() => {
+            makeCutsceneAssets('./CutsceneAssets/DIS_STAR_1/DIS_1.png', 'DIS_1', 'pnggroup')
+            document.getElementById("DIS_1").style.animation = 'disstar 0s both'
+          }, 250);
+          const DIS2 = setInterval(() => {
+            makeCutsceneAssets('./CutsceneAssets/DIS_STAR_1/DIS_2.png', 'DIS_2', 'pnggroup')
+            document.getElementById("DIS_2").style.animation = 'disstar 0s both'
+          }, 500);
+          const DIS3 = setInterval(() => {
+            makeCutsceneAssets('./CutsceneAssets/DIS_STAR_1/DIS_3.png', 'DIS_3', 'pnggroup')
+            document.getElementById("DIS_3").style.animation = 'disstar 0s both'
+          }, 750);
+          const DIS4 = setInterval(() => {
+            makeCutsceneAssets('./CutsceneAssets/DIS_STAR_1/DIS_4.png', 'DIS_4', 'pnggroup')
+            document.getElementById("DIS_4").style.animation = 'disstar 0s both'
+          }, 1000);
         document.getElementById("DISSIMILARITY_AUDIO").play()
         sheet.insertRule('#decoysym {display: none}')
         await timedadder(diszoom.style.animation = 'dis 0.5s both', 1500)
-        sheet.insertRule('#typesym {visibility: visible; animation: appear,distext 1.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 8px white; color: white; font-size: 30px}')
+        sheet.insertRule('#typesym {visibility: visible; animation: appear 1.5s both; bottom: 10%; position: absolute; text-shadow: 0px 0px 20px var(--darksym); color: black; font-size: 30px}')
         setTimeout(function() {
           typeWriter(dis_dialog[0]);
         }, 0);
         setTimeout(function() {
+          clearInterval(DIS1)
+          clearInterval(DIS2)
+          clearInterval(DIS3)
+          clearInterval(DIS4)
           makeCutsceneAssets('./CutsceneAssets/DISSIMILARITY.png', 'DISSIMILARITY_PNG', 'pnggroup')
           sheet.insertRule('#DISSIMILARITY_PNG {visibility: hidden; filter: drop-shadow(0px 0px 8px var(--lightsym)) invert(85%) !important}')
         }, 7500);
@@ -1534,7 +1562,7 @@ function timedadder(x, y) {
       await adder(addbadge('hightier', "MEANINGFUL WITHIN ALL", null, "From the available numbers, your roll contains a meaningful 5 digit number", "+250,000,000 SYM", "Cutscene not yet inplemented, sorry!"))
     }
 
-    let symdlerolltoken = Math.floor(Math.random() * 137500) + 1;
+    let symdlerolltoken = Math.floor(Math.random() * 13750) + 1;
     if (symdlerolltoken == 1
     ) {
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
@@ -1555,6 +1583,14 @@ function timedadder(x, y) {
       givepoints(6875000)
       addscore.push(6875000)
       await adder(addbadge('hightier', "SYMDLE ROLL TOKEN", null, "You rolled the chance to get a Pirate Shop Token", "+6,875,000 SYM", "...too bad it was in SYMdle"))
+    }
+
+    let AA = Math.floor(Math.random() * 2000) + 1;
+    if (AA == 1
+    ) {
+      givepoints(100000)
+      addscore.push(100000)
+      await adder(addbadge('hightier', "Armin's Approval", null, "Hi I like your roll", "+100,000 SYM", "1/2000 from a roll, special occasion exclusive", Default))
     }
 
     let SYMGOD = Math.floor(Math.random() * 20000000) + 1;
@@ -1605,17 +1641,36 @@ function timedadder(x, y) {
       addscore.push(10000000)
       await adder(addbadge('hightier', "ABYSSA'S BLESSING", null, '"And may you rest now..."', "+10,000,000 SYM", "1 in 10,000 from ABYSMAL"))
       }
+    
+    function Default() {
+      return displayremove
+    }
 
-    function addbadge(classname, maintext, extrabadges, subtext, symindicator, extratext) {
+    function addbadge(classname, maintext, extrabadges, subtext, symindicator, extratext, filterer) {
       const div = document.createElement('div')
       div.setAttribute('class', classname)
       const h2 = document.createElement('h2')
       h2.textContent = maintext
       const h3 = document.createElement('h3')
       h3.textContent = extrabadges
-      const p = document.createElement('p')
-      p.setAttribute('class', "condition")
-      p.textContent = displayremove
+      function condcheck(filterer) {
+        let temp = Array.from(displayremove).filter(Default ?? filterer).filter(char => char !== ',') 
+        if (filterer != null) {
+          let newArr = temp.map(x => !filterer(x) ? " " : x).filter(char => char !== ',').join("");
+          const p = document.createElement('p')
+          p.setAttribute('class', "condition highlight")
+          p.textContent = newArr
+          setTimeout(() => {
+            document.getElementById("badgesection").prepend(p)
+            wrap(p, div)
+          }, delay);
+          return displayremove
+        }
+        return displayremove
+      }
+      const pfa = document.createElement('p')
+      pfa.setAttribute('class', "condition")
+      pfa.textContent = condcheck(filterer)
       const h5 = document.createElement('h5')
       h5.textContent = subtext
       const h6 = document.createElement('h6')
@@ -1627,7 +1682,7 @@ function timedadder(x, y) {
         document.getElementById("badgesection").prepend(div)
         document.getElementById("badgesection").prepend(h2)
         document.getElementById("badgesection").prepend(h3)
-        document.getElementById("badgesection").prepend(p)
+        document.getElementById("badgesection").prepend(pfa)
         document.getElementById("badgesection").prepend(h5)
         document.getElementById("badgesection").prepend(h6)
         document.getElementById("badgesection").prepend(h4)
@@ -1636,7 +1691,7 @@ function timedadder(x, y) {
     setTimeout(() => {
       wrap(h2, div)
       wrap(h3, div)
-      wrap(p, div)
+      wrap(pfa, div)
       wrap(h5, div)
       wrap(h6, div)
       wrap(h4, div)
@@ -1730,7 +1785,7 @@ function timedadder(x, y) {
       return setTimeout(() => {
         for (let index = 0; index < delay/10; index++) {
           setTimeout(() => {
-            sum += zero = Math.round(Math.trunc(num*1000/(delay/10))/1000)
+            sum += zero = Math.round(Math.trunc(num/(delay/10)))
             document.getElementById("gain").innerHTML = sum
 
             if (sum >= 10000000) {

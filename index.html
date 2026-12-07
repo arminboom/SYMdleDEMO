@@ -16,18 +16,21 @@
     </div>
     <header id="nav">
         <div class="d-flex">
+            <section class="m-auto py-2 pages"><a href="temp.html" class="non px-3">◀</a>Main<a href="temp.html" class="non px-3">▶</a></section>
+        </div>
+        <div class="d-flex">
             <section id="htpshow" onclick="htpshow()" class="m-auto py-3 showcontent">Guide</section>
             <section id="symshow" onclick="symshow()" class="m-auto py-3 showcontent">Symbols</section>
             <section id="enshowshow" onclick="updshow()" class="m-auto py-3 showcontent">Updates</section>
             <section id="enshowshow" onclick="enshow()" class="m-auto py-3 showcontent">Notes</section>
             <section id="cshow" onclick="cshow()" class="m-auto py-3 showcontent">Credits</section>
-        </div>
+         </div>
     </header>
 
     <main>
         <div id="roll">
             <div class="disappear">
-                SYMdle - ALPHA/DEMO RELEASE - v1.08
+                SYMdle - ALPHA/DEMO RELEASE - v1.09
                 <p>Roll for Unicode symbols!</p>
                 <p id="info">Interact with the topbar for additional information.<br>It will appear here!<br><span id="disclaimer">Make sure to have JavaScript enabled in order to play!<br>Epilepsy warning for certain aspects of the game!</span></p>
                 <button onclick="displaymessage()" id="rollbutton">ROLL</button>
@@ -49,7 +52,7 @@
     <footer class="container-fluid">
         <div>
             <p class="m-auto py-2">Made by Arminboom</p>
-            <a href="https://discord.gg/3B4NjRGp3a" target="_blank" class="m-auto"><p>Discord server</p></a>
+            <a href="https://discord.gg/3B4NjRGp3a" target="_blank" class="m-auto row-1"><p>Discord server</p></a>
         </div>
     </footer>
     <audio src="./reveal.mp3" id="reveal" hidden></audio>
