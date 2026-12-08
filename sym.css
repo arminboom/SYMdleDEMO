@@ -311,6 +311,7 @@ h2, h5 {
 }
 
 .lowtier {
+    height: 100%;
     background-color: var(--darkersym);
     width: 50%;
     margin: auto;
@@ -328,6 +329,7 @@ h2, h5 {
 }
 
 .hightier {
+    height: 100%;
     background-color: var(--darkersym);
     width: 50%;
     margin: auto;
@@ -407,6 +409,7 @@ h2, h5 {
 }
 
 .highlight {
+    position: absolute;
     font-family: "Azeret Mono";
     opacity: 1;
     margin-top: 117.5px;
@@ -447,7 +450,7 @@ h2, h5 {
 @-moz-document url-prefix() {
   .condition {
     margin-top: -52.5px;
-    margin-left: 400px;
+    margin-left: 375px;
     text-align: right;
   }
   .highlight {
@@ -462,6 +465,9 @@ h2, h5 {
     .condition {
         font-size: calc( var(--max) * 1.5 );
         margin-top: 50px;
+    }
+    .highlight {
+        margin-bottom: -65px;
     }
 } 
 
@@ -485,8 +491,12 @@ h2, h5 {
         font-size: calc( var(--small) * 1.25 ) !important;
     }
     .condition {
-        font-size: calc( var(--max) * 1.25 );
-        margin-top: 50px;
+        font-size: calc( var(--large));
+        align-self: flex-start;
+        margin-top: 30px;
+    }
+    .highlight {
+        margin-top: 70px;
     }
 } 
 

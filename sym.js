@@ -1725,7 +1725,7 @@ function timedadder(x, y) {
         setTimeout(() => {
           document.getElementById("HyperialTier").play()
           document.getElementById("HyperialTier").currentTime = 0
-        }, 1000+delay);
+        }, 750);
         cutscene(1000, "rarest")
         }
       else if (num >= 500000) {
