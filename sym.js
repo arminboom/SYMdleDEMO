@@ -2,7 +2,7 @@ let style = document.createElement('style');
 document.head.appendChild(style);
 let sheet = style.sheet;
 
-let delay = 200
+let delay = 500
 var stopped = false
 
 var syms = ['!', '"', '#', '$', '%', '&', '(', ')', '*', '+', '·', '.', '/', ':', ';', '<', '=', '>', '?', '@',
@@ -47,13 +47,9 @@ function symshow () {
 }
 
 function updshow () {
-  document.getElementById("info").innerHTML = "1 month anniversary!<br>" +
-  "<br>Reworked cutscenes for the following:<br>" +
-  "??? - 1.625B (Non-identical variant), ??? - 625M (UNIFORMITY variant)<br>"+
-  "<br>LAST CHANCE TO GET SYMDLE ROLL TOKEN - LIKELYHOODS HAVE BEEN INCREASED BY 10X ONLY FOR TODAY, THEN LEAVES FOREVER!!!"+
-  "<br>Added something special AND rollspeed is 2.5x faster only for today as well!<br>"+
-  "<br>Something has materialized on the homepage, yet it seems like it has no use yet..." +
-  "<br>The indicator now works! (For very few, it will be extended very soon, the font had to be monospaced as well)"+
+  document.getElementById("info").innerHTML = "Hotfix<br>" +
+  "<br>Removed SYMdle ROLL TOKEN, replaced it with something else (currently has the same cutscene)<br>" +
+  "Reverted the boosts"+
   "<a href=><br>Close</a>"
 }
 
@@ -1562,14 +1558,14 @@ function timedadder(x, y) {
       await adder(addbadge('hightier', "MEANINGFUL WITHIN ALL", null, "From the available numbers, your roll contains a meaningful 5 digit number", "+250,000,000 SYM", "Cutscene not yet inplemented, sorry!"))
     }
 
-    let symdlerolltoken = Math.floor(Math.random() * 13750) + 1;
-    if (symdlerolltoken == 1
+    let quingletoken = Math.floor(Math.random() * 222200) + 1;
+    if (quingletoken == 1
     ) {
       await timedadder(document.getElementById("rollframe").style.animation = `rarest 5s`, 0)
       sheet.insertRule('#cutscenewrapper {visibility: visible}')
       await timedadder(document.getElementById("cutscenewrapper").style.animation = `appear 4s both`, 0)
       setTimeout(() => {
-        customText("GG.")
+        customText("This is actually the Quingle Token it's just that I didn't have time to make the cutscene")
         makeCutsceneAssets('./CutsceneAssets/SRT.png', 'SRT_PNG', 'pnggroup')
         sheet.insertRule('#SRT_PNG {visibility: visible; animation: appear 1.5s both; top: 10%;}')
         sheet.insertRule('.customtext {visibility: visible; animation: appear 1.5s both;}')
@@ -1580,17 +1576,9 @@ function timedadder(x, y) {
       setTimeout(() => {
         sheet.insertRule('#cutscenewrapper, .pnggroup {display: none}')
       }, 2000);
-      givepoints(6875000)
-      addscore.push(6875000)
-      await adder(addbadge('hightier', "SYMDLE ROLL TOKEN", null, "You rolled the chance to get a Pirate Shop Token", "+6,875,000 SYM", "...too bad it was in SYMdle"))
-    }
-
-    let AA = Math.floor(Math.random() * 2000) + 1;
-    if (AA == 1
-    ) {
-      givepoints(100000)
-      addscore.push(100000)
-      await adder(addbadge('hightier', "Armin's Approval", null, "Hi I like your roll", "+100,000 SYM", "1/2000 from a roll, special occasion exclusive", Default))
+      givepoints(11111100)
+      addscore.push(11111100)
+      await adder(addbadge('hightier', "Quingle Token", null, "Worth a fortune!", "+11,111,100 SYM"))
     }
 
     let SYMGOD = Math.floor(Math.random() * 20000000) + 1;
